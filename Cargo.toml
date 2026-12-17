@@ -1,0 +1,43 @@
+[package]
+name = "evil-http-server"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A deliberately misbehaving HTTP/1.1 server for testing download clients: ignores Range, drops connections mid-body, changes ETag, lies in Content-Length, gzip, throttling, redirects, auth, nasty Content-Disposition"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/RiasJ1Dar/evil-http-server"
+documentation = "https://docs.rs/evil-http-server"
+readme = "README.en.md"
+keywords = ["http", "testing", "download", "mock", "server"]
+categories = ["development-tools::testing", "network-programming", "web-programming::http-server"]
+authors = ["Viktor Hartunh"]
+exclude = ["/.github"]
+
+[features]
+default = []
+## HLS and DASH fixtures under /hls/* and /dash/* (adds aes + cbc for the
+## AES-128 encrypted HLS stream).
+streaming-fixtures = ["dep:aes", "dep:cbc"]
+
+[dependencies]
+tokio = { version = "1.38", features = ["net", "io-util", "time", "rt", "macros", "sync"] }
+sha2 = "0.10"
+flate2 = "1"
+aes = { version = "0.8", optional = true }
+cbc = { version = "0.1", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1.38", features = ["rt-multi-thread", "macros", "net", "io-util", "time"] }
+flate2 = "1"
+anyhow = "1"
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
